@@ -1,5 +1,5 @@
 # COMM2754_Creative-project_Light-a-Wish 
-How to Use
+How to Use:
 Click anywhere on the screen to start the background music.
 Click "Begin" and allow microphone access.
 After entering the wishing scene,please wait until “Listening. Speak a wish, and your lantern will rise.” appears in the bottom-left corner，then users can speak their wishes.
