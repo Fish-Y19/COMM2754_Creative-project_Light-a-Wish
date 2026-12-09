@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050403" />
+    <meta name="description" content="A quiet, participatory sky of wishes, drawn in real time." />
+    <title>Light a Wish</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="experience" aria-label="Interactive lantern sky">
+      <div id="canvas-host" aria-hidden="true"></div>
+      <audio id="background-music" src="./Pufino - Thoughtful (freetouse.com).mp3" loop preload="auto" aria-hidden="true"></audio>
+
+      <section class="welcome" id="welcome" aria-labelledby="title">
+        <div class="welcome__stars" id="welcome-stars" aria-hidden="true"></div>
+        <div class="welcome__content">
+          <p class="eyebrow">A digital wishing ritual</p>
+          <h1 id="title">Light a Wish</h1>
+          <p class="invitation">In Chinese tradition, sky lanterns carry our hopes and wishes into the sky.<br />Speak your wish and let your lantern rise.</p>
+          <button class="begin-button" id="begin-button" type="button">
+            <span>Begin</span>
+          </button>
+          <p class="privacy-note">Your voice stays here. It is never recorded or sent.</p>
+        </div>
+        <div class="welcome__glow" aria-hidden="true"></div>
+      </section>
+
+      <div class="experience-ui" id="experience-ui" aria-hidden="true">
+        <div class="top-mark">LIGHT A WISH</div>
+        <div class="bottom-row">
+          <p class="status" id="status" role="status" aria-live="polite">Preparing the night sky…</p>
+          <button class="sound-button" id="sound-button" type="button" aria-label="Play music" title="Play music">
+            <span class="sound-button__icon" aria-hidden="true">♫</span>
+            <span class="sound-button__label">Music off</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="debug-panel" id="debug-panel" aria-label="Live audio and lantern debugging">
+        <div class="debug-panel__heading">
+          <strong>Debug</strong>
+          <span>LIVE</span>
+        </div>
+        <dl class="debug-grid">
+          <dt>Microphone</dt><dd id="debug-microphone">Not started</dd>
+          <dt>Permission</dt><dd id="debug-permission">Not requested</dd>
+          <dt>AudioContext</dt><dd id="debug-context">Unknown</dd>
+          <dt>Volume</dt><dd id="debug-volume">0.0000</dd>
+          <dt>Threshold</dt><dd id="debug-threshold">0.0130</dd>
+          <dt>Speech state</dt><dd id="debug-speech">Waiting</dd>
+          <dt>Silence</dt><dd id="debug-silence">0.00 s</dd>
+          <dt>Complete events</dt><dd id="debug-events">0</dd>
+          <dt>Last event</dt><dd id="debug-result">None yet</dd>
+          <dt>Lanterns created</dt><dd id="debug-generated">0</dd>
+          <dt>Active lanterns</dt><dd id="debug-active">0</dd>
+          <dt>Last rendered</dt><dd id="debug-rendered">No lantern created</dd>
+          <dt>Runtime error</dt><dd id="debug-runtime-error">None</dd>
+        </dl>
+        <div class="debug-meter" role="img" aria-label="Current microphone volume and threshold">
+          <span class="debug-meter__fill" id="debug-volume-fill"></span>
+          <span class="debug-meter__threshold" id="debug-threshold-mark"></span>
+        </div>
+        <div class="debug-actions">
+          <button id="debug-mic-button" type="button">Enable microphone</button>
+          <button id="test-lantern-button" type="button">Test Lantern</button>
+        </div>
+      </aside>
+
+      <noscript><p class="noscript">This experience needs JavaScript to bring the lanterns to life.</p></noscript>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.2/dist/p5.sound.min.js"></script>
+    <script src="./lantern.js"></script>
+    <script src="./audio-trigger.js"></script>
+    <script src="./scene.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
